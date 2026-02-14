@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Sthapatya | Architect & Consultancy</title>
+    
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/inter-ui/3.19.3/inter.min.css">
+    
+    <style>
+         :root {
+      --primary-color: #ffffff;
+      --secondary-color: #f5f5f5;
+      --accent-color: #333333;
+      --text-color: #333333;
+      --text-muted: #777777;
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      text-decoration: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-color) var(--primary-color);
+    }
+
+    body {
+      background: var(--primary-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease;
+      position: relative;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* Utility Classes */
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .py-section {
+      padding: 5rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: var(--accent-color);
+      color: white;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(51, 51, 51, 0.3);
+    }
+
+    /* Header Styles */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1rem 0;
+      background-color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    header.scrolled {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 1rem 0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--accent-color);
+      margin-left: 10px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 30px;
+    }
+
+    nav ul li a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #777777;
+    }
+
+    .contact-btn {
+      background-color: var(--accent-color);
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: #555555;
+    }
+
+    nav a {
+      color: var(--text-color);
+      font-weight: 600;
+      transition: color var(--transition-speed);
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--accent-color);
+      transition: width var(--transition-speed);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .mobile-menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: var(--accent-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      height: 100vh;
+      background-color: rgba(255, 255, 255, 0.98);
+      z-index: 999;
+      padding: 80px 40px 40px;
+      transition: right 0.4s ease;
+      overflow-y: auto;
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mobile-menu ul li {
+      margin-bottom: 25px;
+    }
+
+    .mobile-menu ul li a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-size: 20px;
+      display: block;
+      padding: 10px 0;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-menu ul li a:hover {
+      color: #777777;
+    }
+
+    @media screen and (max-width: 991px) {
+      nav {
+        display: none;
+      }
+
+      .contact-btn {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: flex;
+      }
+
+      .header-inner {
+        padding: 0 20px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .logo {
+        font-size: 20px;
+      }
+
+      .mobile-menu {
+        width: 100%;
+      }
+    }
+
+    .mobile-menu-toggle.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-menu-toggle.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      min-height: 100vh;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--secondary-color);
+    }
+
+    .hero-image {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%);
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem;
+    }
+
+    .hero-title {
+      font-size: 5rem;
+      font-weight: 200;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 2rem;
+      color: var(--accent-color);
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+      color: var(--text-muted);
+    }
+
+    .hero-features {
+      margin-top: 2rem;
+      color: var(--text-muted);
+    }
+
+    .hero-cta {
+      margin-top: 2rem;
+    }
+
+    /* Services Section */
+    .services {
+      background-color: var(--primary-color);
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      font-size: 3.5rem;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: var(--accent-color);
+    }
+
+    .section-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 4rem;
+      color: var(--text-muted);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background-color: var(--secondary-color);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+      height: 100%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .service-title {
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    .service-description {
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .service-list {
+      list-style-type: none;
+    }
+
+    .service-list li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .service-list li::before {
+      content: "•";
+      color: var(--accent-color);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 5rem 0;
+      background-color: var(--secondary-color);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--primary-color);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+      height: 100%;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .testimonial-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-client {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about {
+      background-color: var(--primary-color);
+      padding: 5rem 0;
+    }
+
+    .about-content {
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      margin: 0 auto;
+      max-width: 900px;
+    }
+
+    .about-text {
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .about-text p strong {
+      font-size: 1.3rem;
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-top: 1rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #555555;
+    }
+
+    @media screen and (max-width: 768px) {
+      .about {
+        padding: 3rem 0;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .about-text {
+        padding: 0 1rem;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .about-text p {
+        font-size: 1rem;
+      }
+
+      .about-text p strong {
+        font-size: 1.1rem;
+      }
+    }
+
+    /* Animation classes */
+    .slide-in-left {
+      animation: slideInLeft 0.8s ease-out both;
+      animation-play-state: paused;
+      opacity: 1;
+    }
+
+    .slide-in-left.animate {
+      animation-play-state: running;
+    }
+
+    @keyframes slideInLeft {
+      0% {
+        transform: translateX(-50px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-color);
+      padding: 5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent-color);
+    }
+
+    .footer-links {
+      list-style-type: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color var(--transition-speed);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-color);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-icons a {
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      transition: color var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .social-icons a:hover {
+      color: var(--accent-color);
+      transform: translateY(-3px);
+    }
+/* Full Screen Card Container */
+.fs-service-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Service Cards Container */
+        .fs-services-wrapper {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+        
+        /* Individual Service Card */
+        .fs-service-card {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            background-color: #fff;
+            position: relative;
+        }
+        
+        /* Image Section */
+        .fs-service-image {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Content Section */
+        .fs-service-content {
+            width: 50%;
+            height: 100%;
+            padding: 5% 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            background-color: #fff;
+        }
+        
+        /* Service Category Indicator */
+        .fs-service-category {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .fs-service-category:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 20px;
+            height: 1px;
+            background-color: #888;
+        }
+        
+        /* Service Title */
+        .fs-service-title {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.2;
+        }
+        
+        /* Service Description */
+        .fs-service-description {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        /* Highlights Container */
+        .fs-highlights {
+            margin-top: 20px;
+        }
+        
+        /* Individual Highlight */
+        .fs-highlight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .fs-highlight-icon {
+            color: #888;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .fs-highlight-text {
+            font-size: 1rem;
+            color: #555;
+        }
+        
+        /* Navigation Dots */
+        .fs-service-navigation {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+        
+        .fs-nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(200, 200, 200, 0.5);
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .fs-nav-dot.active {
+            background-color: #888;
+            transform: scale(1.3);
+        }
+        
+        /* Scrollbar Styling */
+        .fs-services-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .fs-services-wrapper::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .fs-services-wrapper::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
+        }
+        
+        .fs-services-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #888;
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Media Queries */
+        @media (max-width: 992px) {
+            .fs-service-card {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+            
+            .fs-service-image, 
+            .fs-service-content {
+                width: 100%;
+            }
+            
+            .fs-service-image {
+                height: 40vh;
+            }
+            
+            .fs-service-content {
+                padding: 10% 8%;
+            }
+            
+            .fs-service-navigation {
+                display: none;
+            }
+        }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--accent-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+      z-index: 99;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(51, 51, 51, 0.3);
+    }
+
+    @media (max-width: 1200px) {
+      .hero-title {
+        font-size: 4rem;
+      }
+
+      .section-title {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      nav ul {
+        display: none;
+      }
+
+      .mobile-menu-toggle {
+        display: flex;
+      }
+
+      .hero {
+        flex-direction: column;
+      }
+
+      .hero-image {
+        height: 50vh;
+      }
+
+      .hero-content {
+        padding: 3rem 2rem;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+      }
+
+      .section-subtitle {
+        font-size: 1.2rem;
+      }
+
+      .service-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 0 1.5rem;
+      }
+    }
+
+    /* Animation Classes */
+    .fade-in {
+      transform: translateY(20px);
+      transition: transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      transform: translateY(0);
+    }
+
+    .slide-in-left {
+      transform: translateX(-50px);
+      transition: transform 0.8s ease;
+    }
+
+    .slide-in-left.visible {
+      transform: translateX(0);
+    }
+
+    .slide-in-right {
+      transform: translateX(50px);
+      transition: transform 0.8s ease;
+    }
+
+    .slide-in-right.visible {
+      transform: translateX(0);
+    }
+    </style>
+</head>
+<body>
+    <!-- Header - Kept unchanged as requested -->
+    <header id="header">
+        <div class="container">
+            <div class="header-inner">
+                <img src="MainLogo.png" height="50px">
+                <div class="logo">Sthapatya</div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="About_Us.html">About</a></li>
+                        <li><a href="Contact.html">Contact Us</a></li>
+                    </ul>
+                </nav>
+                <a href="Contact.html" class="contact-btn">Let's Talk</a>
+                <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu - Kept unchanged as requested -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html" class="mobile-link">Home</a></li>
+            <li><a href="services.html" class="mobile-link">Services</a></li>
+            <li><a href="About_Us.html" class="mobile-link">About</a></li>
+            <li><a href="Contact.html">Contact Us</a></li>
+            <li><a href="Contact.html" class="mobile-link">Let's Talk</a></li>
+        </ul>
+    </div>
+
+    <!-- NEW SERVICES PAGE CONTENT -->
+    <div class="fs-service-container">
+      <div class="fs-services-wrapper" id="servicesWrapper">
+          <!-- Business Growth & Consulting -->
+          <div class="fs-service-card" id="service1">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Architectural Design Services</div>
+                  <h2 class="fs-service-title">2D Floor Planning</h2>
+                  <p class="fs-service-description">We create accurate and functional 2D floor plans that ensure smart space utilization, proper ventilation, and structural efficiency. Our layouts are designed according to Vastu principles and modern architectural standards.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Optimized space planning</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Detailed working drawings</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Vastu-compliant layouts</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service2">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Architectural Design Services</div>
+                  <h2 class="fs-service-title">3D Floor & Elevation Design</h2>
+                  <p class="fs-service-description">We develop realistic 3D floor plans and elevation designs to help clients visualize their project before construction begins.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Realistic 3D visualization</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Modern front elevation concepts</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Clear design preview before execution</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service3">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Architectural Design Services</div>
+                  <h2 class="fs-service-title">Structural Layout Planning</h2>
+                  <p class="fs-service-description">Our structural planning ensures safety, durability, and cost efficiency while maintaining design aesthetics.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Strong foundation planning</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Load distribution accuracy</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Construction-ready drawings</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- Digital Transformation & Web Solutions -->
+          <div class="fs-service-card" id="service4">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Interior Design Solutions</div>
+                  <h2 class="fs-service-title">Residential Interior Design</h2>
+                  <p class="fs-service-description">We design beautiful and functional interiors for homes that reflect your personality and lifestyle.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Smart furniture layouts</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Modern lighting concepts</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Premium material selection</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service5">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Interior Design Solutions</div>
+                  <h2 class="fs-service-title">Modular Kitchen Design</h2>
+                  <p class="fs-service-description">We create stylish and ergonomic modular kitchen designs with maximum storage and functionality.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Space-efficient layouts</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Modern finishes</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Customized storage solutions</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service6">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Interior Design Solutions</div>
+                  <h2 class="fs-service-title">Office & Commercial Interior</h2>
+                  <p class="fs-service-description">We design professional office and commercial interiors that enhance productivity and brand identity.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Functional workspace planning</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Elegant reception design</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Efficient lighting & ambiance</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service7">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Exterior & Elevation Design</div>
+                  <h2 class="fs-service-title">Modern Exterior Elevation</h2>
+                  <p class="fs-service-description">Our exterior elevation designs enhance the aesthetic appeal and market value of your property.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Contemporary facade concepts</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">3D front elevation view</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Attractive architectural detailing</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service8">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Exterior & Elevation Design</div>
+                  <h2 class="fs-service-title">Landscape & Outdoor Planning</h2>
+                  <p class="fs-service-description">We design outdoor spaces that complement your architecture and create a relaxing environment.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Garden layout planning</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Parking & pathway design</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Functional outdoor aesthetics</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- Game Development & Interactive Technologies -->
+          <div class="fs-service-card" id="service9">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Real Estate Consultancy</div>
+                  <h2 class="fs-service-title">Site Analysis & Planning</h2>
+                  <p class="fs-service-description">We evaluate site conditions and provide expert planning solutions for maximum space utilization.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Proper site orientation</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Sunlight & ventilation planning</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Efficient land usage</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service10">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Real Estate Consultancy</div>
+                  <h2 class="fs-service-title">Renovation & Remodeling</h2>
+                  <p class="fs-service-description">We transform old spaces into modern and functional environments through smart renovation solutions.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Cost-effective remodeling</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Structural improvement</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Modern aesthetic upgrade</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service11">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Real Estate Consultancy</div>
+                  <h2 class="fs-service-title">Project Cost Estimation</h2>
+                  <p class="fs-service-description">We provide detailed cost estimation to help clients plan their budget effectively.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Transparent budgeting</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Material cost planning</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Construction expense estimation</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- IoT, Hardware & R&D Solutions -->
+          <div class="fs-service-card" id="service12">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Visualization Services</div>
+                  <h2 class="fs-service-title">3D Walkthrough & Rendering</h2>
+                  <p class="fs-service-description">We create high-quality 3D walkthroughs and renders that give a realistic preview of your project.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Realistic rendering</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Interior & exterior walkthrough</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Enhanced project presentation</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service13">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Architectural Consultancy</div>
+                  <h2 class="fs-service-title">Municipal Drawing Assistance</h2>
+                  <p class="fs-service-description">We assist in preparing drawings and documentation required for municipal approvals.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Compliance with regulations</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Accurate technical drawings</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Smooth approval process</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="fs-service-card" id="service14">
+              <div class="fs-service-image" style="background-image: url('/api/placeholder/1000/1000');"></div>
+              <div class="fs-service-content">
+                  <div class="fs-service-category">Complete Project Support</div>
+                  <h2 class="fs-service-title">End-to-End Architectural Consultancy</h2>
+                  <p class="fs-service-description">From initial concept to final execution support, we provide complete architectural guidance.</p>
+                  
+                  <div class="fs-highlights">
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Concept to completion support</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Regular consultation</div>
+                      </div>
+                      <div class="fs-highlight-item">
+                          <div class="fs-highlight-icon">✓</div>
+                          <div class="fs-highlight-text">Client-focused solutions</div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Navigation Dots -->
+      <div class="fs-service-navigation" id="serviceNavigation">
+          <div class="fs-nav-dot active" data-index="0"></div>
+          <div class="fs-nav-dot" data-index="1"></div>
+          <div class="fs-nav-dot" data-index="2"></div>
+          <div class="fs-nav-dot" data-index="3"></div>
+          <div class="fs-nav-dot" data-index="4"></div>
+          <div class="fs-nav-dot" data-index="5"></div>
+          <div class="fs-nav-dot" data-index="6"></div>
+          <div class="fs-nav-dot" data-index="7"></div>
+          <div class="fs-nav-dot" data-index="8"></div>
+          <div class="fs-nav-dot" data-index="9"></div>
+          <div class="fs-nav-dot" data-index="10"></div>
+          <div class="fs-nav-dot" data-index="11"></div>
+          <div class="fs-nav-dot" data-index="12"></div>
+          <div class="fs-nav-dot" data-index="13"></div>
+      </div>
+  </div>
+
+
+    <!-- Footer -->
+    <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Sthapatya Architect & Consultancy</h3>
+          <p>Designing the Future.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <ul class="footer-links">
+              <li><a href="">Architectural Design</a></li>
+              <li><a href="">Interior Design</a></li>
+              <li><a href="">Exterior Design</a></li>
+               <li><a href="">Real Estate Consultancy</a></li>
+          </ul>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="About_Us.html">About Us</a></li>
+            <li><a href="services.html">Our Work</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Connect</h3>
+          <ul class="footer-links">
+            <li><a href="#" target="_blank">LinkedIn</a></li>
+            <li><a href="#" target="_blank">Twitter</a></li>
+            <li><a href="#" target="_blank">Instagram</a></li>
+            <li><a href="#" target="_blank">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sthapatya Architect & Consultancy. All Rights Reserved.</p>
+        <div class="social-icons">
+          <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+      </a>
+    <!-- JavaScript for Header Scroll Effect and Mobile Menu -->
+    <!-- <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTopButton = document.getElementById('backToTop');
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+        });
+        
+
+        window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    
+    // Back to top button visibility
+    if (window.scrollY > 300) {
+      backToTopButton.classList.add('visible');
+    } else {
+      backToTopButton.classList.remove('visible');
+    }
+    
+    // Check for elements to animate on scroll
+    animateOnScroll();
+  });
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            });
+        });
+        
+        // Header scroll effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Check scroll position on page load
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        }
+    </script> -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+  // Elements
+  const header = document.getElementById('header');
+  const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+  //const backToTopButton = document.getElementById('backToTop');
+  const body = document.body;
+  const servicesWrapper = document.getElementById('servicesWrapper');
+            const navDots = document.querySelectorAll('.fs-nav-dot');
+            const serviceCards = document.querySelectorAll('.fs-service-card');
+            let currentIndex = 0;
+            let isScrolling = false;
+            
+            // Initialize content animation
+            animateContent(0);
+            
+            // Update active nav dot based on current service card
+            function updateNavDots(index) {
+                navDots.forEach(dot => dot.classList.remove('active'));
+                navDots[index].classList.add('active');
+            }
+            
+            // Animate service content elements
+            function animateContent(index) {
+                const content = serviceCards[index].querySelector('.fs-service-content');
+                const elements = content.children;
+                
+                Array.from(elements).forEach((el, i) => {
+                    el.classList.remove('fade-in');
+                    void el.offsetWidth; // Trigger reflow
+                    el.style.animationDelay = `${i * 0.15}s`;
+                    el.classList.add('fade-in');
+                });
+            }
+            
+            // Handle scroll events
+            servicesWrapper.addEventListener('scroll', function() {
+                if (isScrolling) return;
+                
+                const scrollPos = servicesWrapper.scrollTop;
+                const height = window.innerHeight;
+                
+                const newIndex = Math.round(scrollPos / height);
+                
+                if (newIndex !== currentIndex) {
+                    currentIndex = newIndex;
+                    updateNavDots(currentIndex);
+                    animateContent(currentIndex);
+                }
+            });
+            
+            // Handle nav dot clicks
+            navDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    isScrolling = true;
+                    
+                    serviceCards[index].scrollIntoView({ behavior: 'smooth' });
+                    currentIndex = index;
+                    updateNavDots(index);
+                    animateContent(index);
+                    
+                    setTimeout(() => {
+                        isScrolling = false;
+                    }, 1000);
+                });
+            });
+            
+            // Handle keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                    if (currentIndex < serviceCards.length - 1) {
+                        navDots[currentIndex + 1].click();
+                    }
+                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    if (currentIndex > 0) {
+                        navDots[currentIndex - 1].click();
+                    }
+                }
+            });
+            
+            // Add intersection observer for better scroll detection
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const index = Array.from(serviceCards).indexOf(entry.target);
+                        if (index !== currentIndex) {
+                            currentIndex = index;
+                            updateNavDots(index);
+                            animateContent(index);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            serviceCards.forEach(card => {
+                observer.observe(card);
+            });
+  // Add missing services content
+  const addMissingContent = () => {
+    // Additional services content
+    const additionalServices = [
+      {
+        title: "Mobile App Development",
+        description: "Creating native and cross-platform mobile applications that engage users and drive business growth.",
+        items: [
+          "iOS & Android Development",
+          "Cross-Platform Solutions",
+          "App Store Optimization",
+          "Mobile UI/UX Design",
+          "App Maintenance & Support"
+        ]
+      },
+      {
+        title: "AI & Machine Learning",
+        description: "Implementing cutting-edge AI solutions to automate processes and gain valuable insights from your data.",
+        items: [
+          "Predictive Analytics",
+          "Natural Language Processing",
+          "Machine Learning Models",
+          "AI Integration Services",
+          "Chatbots & Virtual Assistants"
+        ]
+      },
+      {
+        title: "Blockchain Solutions",
+        description: "Leveraging blockchain technology to create secure, transparent, and efficient business processes.",
+        items: [
+          "Smart Contract Development",
+          "DeFi Applications",
+          "NFT Marketplaces",
+          "Private Blockchain Networks",
+          "Crypto Wallet Integration"
+        ]
+      },
+      {
+        title: "UX/UI Design",
+        description: "Crafting intuitive and engaging user experiences that convert visitors into customers.",
+        items: [
+          "User Research & Persona Development",
+          "Wireframing & Prototyping",
+          "Visual Design & Branding",
+          "Usability Testing",
+          "Design Systems"
+        ]
+      }
+    ];
+    
+    // Check if we need to add more service cards
+    const serviceGrid = document.querySelector('.service-grid');
+    if (serviceGrid && serviceGrid.children.length < 8) {
+      // Add the additional services
+      additionalServices.forEach((service, index) => {
+        const serviceCard = document.createElement('div');
+        serviceCard.className = 'service-card fade-in';
+        serviceCard.setAttribute('data-delay', (600 + (index * 200)).toString());
+        
+        let serviceItems = '';
+        service.items.forEach(item => {
+          serviceItems += `<li>${item}</li>`;
+        });
+        
+        serviceCard.innerHTML = `
+          <h3 class="service-title">${service.title}</h3>
+          <p class="service-description">${service.description}</p>
+          <ul class="service-list">
+            ${serviceItems}
+          </ul>
+        `;
+        
+        serviceGrid.appendChild(serviceCard);
+      });
+    }
+    
+    // Add blog section if missing
+    if (!document.getElementById('blogs')) {
+      const aboutSection = document.getElementById('about');
+      if (aboutSection) {
+        const blogsSection = document.createElement('section');
+        blogsSection.id = 'blogs';
+        blogsSection.className = 'py-section';
+        
+        blogsSection.innerHTML = `
+          <div class="container">
+            <h2 class="section-title text-center fade-in">Latest Insights</h2>
+            <p class="section-subtitle text-center fade-in">
+              Stay updated with the latest trends, technologies, and business strategies through our blog.
+            </p>
+            <div class="service-grid">
+              <div class="service-card fade-in" data-delay="0">
+                <h3 class="service-title">The Future of AI in Business</h3>
+                <p class="service-description">
+                  Explore how artificial intelligence is transforming business operations and customer experiences.
+                </p>
+                <a href="#" class="btn">Read More</a>
+              </div>
+              <div class="service-card fade-in" data-delay="200">
+                <h3 class="service-title">Blockchain Beyond Cryptocurrency</h3>
+                <p class="service-description">
+                  Discover practical applications of blockchain technology across various industries.
+                </p>
+                <a href="#" class="btn">Read More</a>
+              </div>
+              <div class="service-card fade-in" data-delay="400">
+                <h3 class="service-title">Optimizing UX for Conversion</h3>
+                <p class="service-description">
+                  Learn key strategies to enhance user experience and boost conversion rates.
+                </p>
+                <a href="#" class="btn">Read More</a>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        aboutSection.parentNode.insertBefore(blogsSection, aboutSection.nextSibling);
+      }
+    }
+  };
+  
+  // Call the function to add missing content
+  addMissingContent();
+  
+  // Header scroll effect
+  const backToTopButton = document.getElementById('backToTop');
+
+// Show/hide back to top button on scroll
+window.addEventListener('scroll', function() {
+    if (window.scrollY > 300) {
+        backToTopButton.classList.add('visible');
+    } else {
+        backToTopButton.classList.remove('visible');
+    }
+});
+
+// Smooth scroll to top when clicking the button
+backToTopButton.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+});
+  
+  // Mobile menu toggle
+  mobileMenuToggle.addEventListener('click', function() {
+    mobileMenu.classList.toggle('active');
+    
+    // Transform hamburger to X
+    const spans = mobileMenuToggle.querySelectorAll('span');
+    if (mobileMenu.classList.contains('active')) {
+      spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(7px, -7px)';
+      // Prevent scrolling when menu is open
+      document.body.style.overflow = 'hidden';
+    } else {
+      spans[0].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans[2].style.transform = 'none';
+      // Allow scrolling when menu is closed
+      document.body.style.overflow = 'auto';
+    }
+  });
+  
+  // Close mobile menu when clicking a link
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      mobileMenu.classList.remove('active');
+      const spans = mobileMenuToggle.querySelectorAll('span');
+      spans[0].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans[2].style.transform = 'none';
+      document.body.style.overflow = 'auto';
+    });
+  });
+  
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        // Calculate header height to offset scroll position
+        const headerHeight = header.offsetHeight;
+        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+        
+        window.scrollTo({
+          top: targetPosition,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+  
+  // Animation on scroll
+  function animateOnScroll() {
+    const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+    
+    animatedElements.forEach(element => {
+      const elementPosition = element.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      const delay = element.getAttribute('data-delay') || 0;
+      
+      if (elementPosition < windowHeight - 100) {
+        setTimeout(() => {
+          element.classList.add('visible');
+        }, delay);
+      }
+    });
+  }
+  
+  // Initialize AOS animation library if available
+  if (typeof AOS !== 'undefined') {
+    AOS.init({
+      duration: 800,
+      offset: 100,
+      once: true
+    });
+  }
+  
+  // Initialize GSAP animations if available
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    // Register ScrollTrigger plugin
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Hero section animations
+    gsap.from('.hero-title', {
+      duration: 1,
+      y: 50,
+      ease: 'power3.out'
+    });
+    
+    gsap.from('.hero-description', {
+      duration: 1,
+      y: 30,
+      delay: 0.3,
+      ease: 'power3.out'
+    });
+    
+    gsap.from('.hero-features', {
+      duration: 1,
+      y: 30,
+      delay: 0.5,
+      ease: 'power3.out'
+    });
+    
+    gsap.from('.hero-cta', {
+      duration: 1,
+      y: 30,
+      delay: 0.7,
+      ease: 'power3.out'
+    });
+    
+    // Section titles animation
+    gsap.utils.toArray('.section-title').forEach(title => {
+      gsap.from(title, {
+        scrollTrigger: {
+          trigger: title,
+          start: 'top 80%'
+        },
+        y: 30,
+        duration: 0.8
+      });
+    });
+    
+    // Service cards staggered animation
+    gsap.from('.service-card', {
+      scrollTrigger: {
+        trigger: '.service-grid',
+        start: 'top 80%'
+      },
+      y: 50,
+      duration: 0.8,
+      stagger: 0.2,
+      ease: 'power3.out'
+    });
+    
+    // Testimonial cards staggered animation
+    gsap.from('.testimonial-card', {
+      scrollTrigger: {
+        trigger: '.testimonial-grid',
+        start: 'top 80%'
+      },
+      y: 50,
+      duration: 0.8,
+      stagger: 0.15,
+      ease: 'power3.out'
+    });
+    
+    // About section animation
+    gsap.from('.about-text > *', {
+      scrollTrigger: {
+        trigger: '.about-content',
+        start: 'top 80%'
+      },
+      x: -50,
+      duration: 0.8,
+      stagger: 0.2
+    });
+    
+    gsap.from('.about-image', {
+      scrollTrigger: {
+        trigger: '.about-content',
+        start: 'top 80%'
+      },
+      x: 50,
+      duration: 0.8
+    });
+    
+    // Contact section animation
+    gsap.from('#contact .fade-in', {
+      scrollTrigger: {
+        trigger: '#contact',
+        start: 'top 80%'
+      },
+      y: 30,
+      duration: 0.8,
+      stagger: 0.2
+    });
+  }
+  
+  // Add parallax effect to hero image if desired
+  const heroImage = document.querySelector('.hero-image img');
+  if (heroImage) {
+    window.addEventListener('scroll', function() {
+      const scrollPosition = window.pageYOffset;
+      heroImage.style.transform = `translateY(${scrollPosition * 0.4}px)`;
+    });
+  }
+  
+  // Form submission handler (if contact form exists)
+  const contactForm = document.querySelector('form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Simulate form submission
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      if (submitButton) {
+        const originalText = submitButton.textContent;
+        submitButton.textContent = 'Sending...';
+        submitButton.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+          const formFields = contactForm.querySelectorAll('input, textarea');
+          formFields.forEach(field => field.value = '');
+          
+          // Show success message
+          const successMessage = document.createElement('div');
+          successMessage.className = 'success-message';
+          successMessage.textContent = 'Thank you! Your message has been sent successfully.';
+          successMessage.style.color = '#4CAF50';
+          successMessage.style.padding = '1rem 0';
+          successMessage.style.fontWeight = 'bold';
+          
+          contactForm.appendChild(successMessage);
+          
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+          
+          // Remove success message after 5 seconds
+          setTimeout(() => {
+            successMessage.remove();
+          }, 5000);
+        }, 1500);
+      }
+    });
+  }
+  
+  // Add image loading animations
+  const images = document.querySelectorAll('img');
+  images.forEach(img => {
+    img.addEventListener('load', function() {
+    });
+  });
+  
+  // Run initial animation check to show elements in viewport on page load
+  setTimeout(animateOnScroll, 100);
+  
+  // Add preloader if desired
+  const addPreloader = () => {
+    const preloader = document.createElement('div');
+    preloader.className = 'preloader';
+    preloader.innerHTML = `
+      <div class="spinner">
+        <div class="bounce1"></div>
+        <div class="bounce2"></div>
+        <div class="bounce3"></div>
+      </div>
+    `;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+  // Function to check if element is in viewport
+  function isInViewport(element) {
+    const rect = element.getBoundingClientRect();
+    return (
+      rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
+      rect.bottom >= 0
+    );
+  }
+  
+  // Function to handle scroll animations
+  function handleScrollAnimations() {
+    const animatedElements = document.querySelectorAll('.slide-in-left');
+    
+    animatedElements.forEach(element => {
+      if (isInViewport(element)) {
+        element.classList.add('animate');
+      }
+    });
+  }
+  
+  // Run on page load
+ /// handleScrollAnimations();
+  
+  // Run on scroll
+  window.addEventListener('scroll', handleScrollAnimations);
+});
+
+    // Add preloader styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--primary-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: visible;
+      }
+      .spinner {
+        width: 70px;
+        text-align: center;
+      }
+      .spinner > div {
+        width: 18px;
+        height: 18px;
+        background-color: var(--accent-color);
+        border-radius: 100%;
+        display: inline-block;
+        animation: sk-bouncedelay 1.4s infinite ease-in-out both;
+        margin: 0 3px;
+      }
+      .spinner .bounce1 {
+        animation-delay: -0.32s;
+      }
+      .spinner .bounce2 {
+        animation-delay: -0.16s;
+      }
+      @keyframes sk-bouncedelay {
+        0%, 80%, 100% { transform: scale(0); }
+        40% { transform: scale(1.0); }
+      }
+    `;
+    
+    document.head.appendChild(style);
+    document.body.appendChild(preloader);
+    
+    // Hide preloader once page is loaded
+    window.addEventListener('load', function() {
+      setTimeout(() => {
+        preloader.style.visibility = 'hidden';
+        
+        // Remove preloader after transition
+        setTimeout(() => {
+          preloader.remove();
+        }, 500);
+      }, 500);
+    });
+  };
+  
+  // Add preloader
+  addPreloader();
+});
+    </script>
+</body>
+</html>
